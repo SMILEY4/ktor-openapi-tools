@@ -1957,12 +1957,17 @@ collects route documentation, generates schemas for referenced types, encodes ex
 </ol>
 <p>The <code>openAPI()</code> function creates a new route that returns the generated specification.</p>
 <h3 id="programmatic-access">Programmatic Access</h3>
-<p>Generated specifications can be retrieved programmatically without HTTP requests.</p>
+<p>Generated specifications can be retrieved programmatically without HTTP requests. All functions on <code>OpenApiPlugin</code>
+are scoped to a specific <a href="https://api.ktor.io/ktor-server/ktor-server-core/io.ktor.server.application/-application/index.html"><code>Application</code></a>
+instance, so an <code>Application</code> (e.g. <code>call.application</code> inside a route handler, or the <code>Application</code> receiver of a module function) has to be
+provided.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">spec</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OpenApiPlugin</span><span class="p">.</span><span class="na">getOpenApiSpec</span><span class="p">(</span><span class="w"> </span><span class="c1">// (1)!</span>
+<span class="w">    </span><span class="n">application</span><span class="p">,</span>
 <span class="w">    </span><span class="n">OpenApiPluginConfig</span><span class="p">.</span><span class="na">DEFAULT_SPEC_ID</span>
 <span class="p">)</span>
 
 <span class="kd">val</span><span class="w"> </span><span class="nv">format</span><span class="p">:</span><span class="w"> </span><span class="n">OutputFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">OpenApiPlugin</span><span class="p">.</span><span class="na">getOpenApiSpecFormat</span><span class="p">(</span><span class="w"> </span><span class="c1">// (2)!</span>
+<span class="w">    </span><span class="n">application</span><span class="p">,</span>
 <span class="w">    </span><span class="n">OpenApiPluginConfig</span><span class="p">.</span><span class="na">DEFAULT_SPEC_ID</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1971,7 +1976,7 @@ collects route documentation, generates schemas for referenced types, encodes ex
 <li>Retrieve the format of the (default) specification (either JSON or YAML).</li>
 </ol>
 <p>Specifications can be regenerated programmatically at any time.</p>
-<div class="highlight"><pre><span></span><code><span class="n">OpenApiPlugin</span><span class="p">.</span><span class="na">generateOpenApiSpecs</span><span class="p">(</span><span class="n">OpenApiPluginConfig</span><span class="p">.</span><span class="na">DEFAULT_SPEC_ID</span><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><span class="n">OpenApiPlugin</span><span class="p">.</span><span class="na">generateOpenApiSpecs</span><span class="p">(</span><span class="n">application</span><span class="p">)</span>
 </code></pre></div>
 <p>This discards a previously created specification, collects all routes and information again and generates a new specification.</p>
 <h2 id="output-format">Output Format</h2>

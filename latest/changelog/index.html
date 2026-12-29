@@ -1793,6 +1793,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#580" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.8.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#570" class="md-nav__link">
     <span class="md-ellipsis">
       5.7.0
@@ -2502,6 +2511,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#580" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.8.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#570" class="md-nav__link">
     <span class="md-ellipsis">
       5.7.0
@@ -3195,6 +3213,29 @@
 
 
 <h1 id="changelog">Changelog</h1>
+<h2 id="580">5.8.0</h2>
+<ul>
+<li>fix: wrong <code>ktor-server-core-jvm</code> version catalog entry pulled in the Netty server engine as a transitive dependency </li>
+<li>OpenAPI plugin state (generated specs, configuration, webhooks) is now scoped per <code>Application</code><ul>
+<li><strong>breaking:</strong> <code>OpenApiPlugin.getOpenApiSpec(...)</code> and <code>OpenApiPlugin.getOpenApiSpecFormat(...)</code> now require an <code>Application</code> parameter</li>
+<li><strong>breaking:</strong> <code>webhook(...)</code> is now an extension function on <code>Route</code> instead of a top-level function (no change needed if already called inside <code>routing { }</code></li>
+</ul>
+</li>
+<li>fix: swagger-ui and redoc now reject filenames containing path-traversal sequences (e.g. <code>..</code>)</li>
+<li>upgrade dependencies<ul>
+<li>kotlin: <code>2.2.21</code> -&gt; <code>2.5.0</code></li>
+<li>ktor: <code>3.4.3</code> -&gt; <code>3.6.3</code></li>
+<li>kotlinx-serialization: <code>1.10.0</code> -&gt; <code>1.13.0</code></li>
+<li>schema-kenerator: <code>2.7.2</code> -&gt; <code>2.8.0</code></li>
+<li>swagger-parser: <code>2.1.45</code> -&gt; <code>2.1.49</code></li>
+<li>kotlin-logging: <code>8.0.01</code> -&gt; <code>8.0.7</code></li>
+<li>logback: <code>1.5.32</code> -&gt; <code>1.6.10</code></li>
+<li>jackson: <code>3.1.4</code> -&gt; <code>3.3.1</code></li>
+<li>swagger-ui (webjars): <code>5.32.4</code> -&gt; <code>5.36.0</code></li>
+<li>and some more</li>
+</ul>
+</li>
+</ul>
 <h2 id="570">5.7.0</h2>
 <ul>
 <li>make swagger-ui config version independent (automatically finds webjars) <a href="https://github.com/SMILEY4/ktor-openapi-tools/pull/234">#234</a></li>
