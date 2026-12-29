@@ -2,12 +2,14 @@
 
 package io.github.smiley4.ktoropenapi.resources
 
-import io.github.smiley4.ktoropenapi.OpenApiPlugin
 import io.github.smiley4.ktoropenapi.config.ParameterLocation
 import io.github.smiley4.ktoropenapi.config.RouteConfig
 import io.github.smiley4.ktoropenapi.config.descriptors.KTypeDescriptor
 import io.github.smiley4.ktoropenapi.config.descriptors.SerialTypeDescriptor
+import io.github.smiley4.ktoropenapi.openApiApplication
+import io.github.smiley4.ktoropenapi.openApiState
 import io.ktor.resources.serialization.ResourcesFormat
+import io.ktor.server.routing.Route
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.SerialDescriptor
@@ -27,8 +29,8 @@ private data class ParameterData(
  * Intended for internal use.
  * Automatically extract route configuration from the given resource class.
  */
-fun <T> extractTypesafeDocumentation(serializer: KSerializer<T>, resourcesFormat: ResourcesFormat): RouteConfig.() -> Unit {
-    return extractTypesafeDocumentation(serializer, null, resourcesFormat)
+fun <T> extractTypesafeDocumentation(route: Route, serializer: KSerializer<T>, resourcesFormat: ResourcesFormat): RouteConfig.() -> Unit {
+    return extractTypesafeDocumentation(route, serializer, null, resourcesFormat)
 }
 
 
@@ -37,11 +39,12 @@ fun <T> extractTypesafeDocumentation(serializer: KSerializer<T>, resourcesFormat
  * Automatically extract route configuration from the given resource class.
  */
 fun <T> extractTypesafeDocumentation(
+    route: Route,
     serializer: KSerializer<T>,
     bodyType: KType?,
     resourcesFormat: ResourcesFormat
 ): RouteConfig.() -> Unit {
-    if (!OpenApiPlugin.config.autoDocumentResourcesRoutes) {
+    if (!route.openApiApplication().openApiState().config.autoDocumentResourcesRoutes) {
         return {}
     }
     // Note: typesafe routing only defines information about path & query parameters & request body - no other information is available

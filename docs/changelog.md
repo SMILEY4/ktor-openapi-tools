@@ -5,6 +5,25 @@ search:
 
 # Changelog
 
+## 5.8.0
+
+- fix: wrong `ktor-server-core-jvm` version catalog entry pulled in the Netty server engine as a transitive dependency 
+- OpenAPI plugin state (generated specs, configuration, webhooks) is now scoped per `Application`
+    - **breaking:** `OpenApiPlugin.getOpenApiSpec(...)` and `OpenApiPlugin.getOpenApiSpecFormat(...)` now require an `Application` parameter
+    - **breaking:** `webhook(...)` is now an extension function on `Route` instead of a top-level function (no change needed if already called inside `routing { }`
+- fix: swagger-ui and redoc now reject filenames containing path-traversal sequences (e.g. `..`)
+- upgrade dependencies
+    - kotlin: `2.2.21` -> `2.5.0`
+    - ktor: `3.4.3` -> `3.6.3`
+    - kotlinx-serialization: `1.10.0` -> `1.13.0`
+    - schema-kenerator: `2.7.2` -> `2.8.0`
+    - swagger-parser: `2.1.45` -> `2.1.49`
+    - kotlin-logging: `8.0.01` -> `8.0.7`
+    - logback: `1.5.32` -> `1.6.10`
+    - jackson: `3.1.4` -> `3.3.1`
+    - swagger-ui (webjars): `5.32.4` -> `5.36.0`
+    - and some more
+
 ## 5.7.0
 
 - make swagger-ui config version independent (automatically finds webjars) [#234](https://github.com/SMILEY4/ktor-openapi-tools/pull/234)

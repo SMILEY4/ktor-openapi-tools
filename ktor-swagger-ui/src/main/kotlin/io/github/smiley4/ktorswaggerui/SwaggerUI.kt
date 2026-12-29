@@ -121,6 +121,10 @@ internal object SwaggerUI {
     }
 
     internal suspend fun serveStaticResource(filename: String, config: SwaggerUIConfig, call: ApplicationCall) {
+        if (!isValidResourceFilename(filename)) {
+            call.respond(HttpStatusCode.BadRequest, "Invalid filename.")
+            return
+        }
         val resourceName = "${config.staticResourcesPath}/$filename"
         val resource = SwaggerUI::class.java.getResource(resourceName)
         if (resource != null) {
@@ -128,6 +132,16 @@ internal object SwaggerUI {
         } else {
             call.respond(HttpStatusCode.NotFound, "'$filename' could not be found.")
         }
+    }
+
+
+    /**
+     * Guards against path traversal. The "filename" is a single routed path-segment, so it can never contain "/",
+     * but it could still be e.g. ".." which (combined with [SwaggerUIConfig.staticResourcesPath]) could resolve to a
+     * resource outside of the intended swagger-ui webjar directory.
+     */
+    private fun isValidResourceFilename(filename: String): Boolean {
+        return filename.isNotBlank() && filename != "." && filename != ".." && '/' !in filename && '\\' !in filename
     }
 
 }
