@@ -19,7 +19,7 @@ inline fun <reified T : Any> Route.get(
     noinline body: suspend RoutingContext.(T) -> Unit
 ): Route {
     val resources = plugin(Resources)
-    val extractedDocumentation = extractTypesafeDocumentation(serializer<T>(), resources.resourcesFormat)
+    val extractedDocumentation = extractTypesafeDocumentation(this, serializer<T>(), resources.resourcesFormat)
     return documentation(extractedDocumentation) {
         documentation(builder) {
             get<T>(body)
@@ -37,7 +37,7 @@ inline fun <reified T : Any> Route.post(
     noinline body: suspend RoutingContext.(T) -> Unit
 ): Route {
     val resources = plugin(Resources)
-    val extractedDocumentation = extractTypesafeDocumentation(serializer<T>(), resources.resourcesFormat)
+    val extractedDocumentation = extractTypesafeDocumentation(this, serializer<T>(), resources.resourcesFormat)
     return documentation(extractedDocumentation) {
         documentation(builder) {
             post<T>(body)
@@ -51,7 +51,7 @@ inline fun <reified T : Any, reified R : Any> Route.post(
     noinline body: suspend RoutingContext.(T, R) -> Unit
 ): Route {
     val resources = plugin(Resources)
-    val extractedDocumentation = extractTypesafeDocumentation(serializer<T>(), typeOf<R>(), resources.resourcesFormat)
+    val extractedDocumentation = extractTypesafeDocumentation(this, serializer<T>(), typeOf<R>(), resources.resourcesFormat)
     return documentation(extractedDocumentation) {
         documentation(builder) {
             post<T, R>(body)
@@ -69,7 +69,7 @@ inline fun <reified T : Any> Route.put(
     noinline body: suspend RoutingContext.(T) -> Unit
 ): Route {
     val resources = plugin(Resources)
-    val extractedDocumentation = extractTypesafeDocumentation(serializer<T>(), resources.resourcesFormat)
+    val extractedDocumentation = extractTypesafeDocumentation(this, serializer<T>(), resources.resourcesFormat)
     return documentation(extractedDocumentation) {
         documentation(builder) {
             put<T>(body)
@@ -83,7 +83,7 @@ inline fun <reified T : Any, reified R : Any> Route.put(
     noinline body: suspend RoutingContext.(T, R) -> Unit
 ): Route {
     val resources = plugin(Resources)
-    val extractedDocumentation = extractTypesafeDocumentation(serializer<T>(), typeOf<R>(), resources.resourcesFormat)
+    val extractedDocumentation = extractTypesafeDocumentation(this, serializer<T>(), typeOf<R>(), resources.resourcesFormat)
     return documentation(extractedDocumentation) {
         documentation(builder) {
             put<T, R>(body)
@@ -101,7 +101,7 @@ inline fun <reified T : Any> Route.delete(
     noinline body: suspend RoutingContext.(T) -> Unit
 ): Route {
     val resources = plugin(Resources)
-    val extractedDocumentation = extractTypesafeDocumentation(serializer<T>(), resources.resourcesFormat)
+    val extractedDocumentation = extractTypesafeDocumentation(this, serializer<T>(), resources.resourcesFormat)
     return documentation(extractedDocumentation) {
         documentation(builder) {
             delete<T>(body)
@@ -119,7 +119,7 @@ inline fun <reified T : Any> Route.patch(
     noinline body: suspend RoutingContext.(T) -> Unit
 ): Route {
     val resources = plugin(Resources)
-    val extractedDocumentation = extractTypesafeDocumentation(serializer<T>(), resources.resourcesFormat)
+    val extractedDocumentation = extractTypesafeDocumentation(this, serializer<T>(), resources.resourcesFormat)
     return documentation(extractedDocumentation) {
         documentation(builder) {
             patch<T>(body)
@@ -133,7 +133,7 @@ inline fun <reified T : Any, reified R : Any> Route.patch(
     noinline body: suspend RoutingContext.(T, R) -> Unit
 ): Route {
     val resources = plugin(Resources)
-    val extractedDocumentation = extractTypesafeDocumentation(serializer<T>(), typeOf<R>(), resources.resourcesFormat)
+    val extractedDocumentation = extractTypesafeDocumentation(this, serializer<T>(), typeOf<R>(), resources.resourcesFormat)
     return documentation(extractedDocumentation) {
         documentation(builder) {
             patch<T, R>(body)
@@ -152,7 +152,7 @@ inline fun <reified T : Any> Route.options(
     noinline body: suspend RoutingContext.(T) -> Unit
 ): Route {
     val resources = plugin(Resources)
-    val extractedDocumentation = extractTypesafeDocumentation(serializer<T>(), resources.resourcesFormat)
+    val extractedDocumentation = extractTypesafeDocumentation(this, serializer<T>(), resources.resourcesFormat)
     return documentation(extractedDocumentation) {
         documentation(builder) {
             options<T>(body)
@@ -170,7 +170,7 @@ inline fun <reified T : Any> Route.head(
     noinline body: suspend RoutingContext.(T) -> Unit
 ): Route {
     val resources = plugin(Resources)
-    val extractedDocumentation = extractTypesafeDocumentation(serializer<T>(), resources.resourcesFormat)
+    val extractedDocumentation = extractTypesafeDocumentation(this, serializer<T>(), resources.resourcesFormat)
     return documentation(extractedDocumentation) {
         documentation(builder) {
             head<T>(body)

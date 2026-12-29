@@ -316,8 +316,6 @@ fun Route.head(
 //            WEBHOOK            //
 //===============================//
 
-internal val webhooks = mutableMapOf<String, Pair<HttpMethod, RouteConfig>>()
-
-fun webhook(method: HttpMethod, name: String, builder: RouteConfig.() -> Unit = { }) {
-    webhooks[name] = method to RouteConfig().apply(builder)
+fun Route.webhook(method: HttpMethod, name: String, builder: RouteConfig.() -> Unit = { }) {
+    openApiApplication().openApiState().webhooks[name] = method to RouteConfig().apply(builder)
 }
