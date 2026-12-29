@@ -112,6 +112,10 @@ internal object Redoc {
     }
 
     internal suspend fun serveStaticResource(filename: String, config: RedocConfig, call: ApplicationCall) {
+        if (!isValidResourceFilename(filename)) {
+            call.respond(HttpStatusCode.BadRequest, "Invalid filename.")
+            return
+        }
         val resourceName = "${config.staticResourcesPath}/$filename"
         val resource = Redoc::class.java.getResource(resourceName)
         if (resource != null) {
@@ -119,6 +123,16 @@ internal object Redoc {
         } else {
             call.respond(HttpStatusCode.NotFound, "'$filename' could not be found.")
         }
+    }
+
+
+    /**
+     * Guards against path traversal. The "filename" is a single routed path-segment, so it can never contain "/",
+     * but it could still be e.g. ".." which (combined with [RedocConfig.staticResourcesPath]) could resolve to a
+     * resource outside of the intended redoc webjar directory.
+     */
+    private fun isValidResourceFilename(filename: String): Boolean {
+        return filename.isNotBlank() && filename != "." && filename != ".." && '/' !in filename && '\\' !in filename
     }
 
 }

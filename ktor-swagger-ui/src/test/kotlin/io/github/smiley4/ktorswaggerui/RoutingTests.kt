@@ -47,6 +47,20 @@ class RoutingTests {
         }
     }
 
+
+    @Test
+    fun staticResourceRejectsPathTraversalFilenames() = swaggerUITestApplication {
+        get("/swagger/swagger-ui-bundle.js").also {
+            it.status shouldBe HttpStatusCode.OK
+        }
+        get("/swagger/..").also {
+            it.status shouldBe HttpStatusCode.BadRequest
+        }
+        get("/swagger/.").also {
+            it.status shouldBe HttpStatusCode.BadRequest
+        }
+    }
+
     @Test
     fun fullConfig() = swaggerUITestApplication({
         onlineSpecValidator()

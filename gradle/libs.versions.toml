@@ -1,30 +1,30 @@
 [versions]
 
 # Language & Build
-kotlin = "2.2.21"
+kotlin = "2.5.0"
 jvm-compile = "21"
 jvm-target = "11"
 
 # Plugins
-dokka = "2.2.0"
+dokka = "2.3.1"
 detekt = "1.23.8"
-dependencycheck = "12.2.0"
-maven-publish = "0.36.0"
-versions-plugin = "0.53.0"
+dependencycheck = "13.1.0"
+maven-publish = "0.37.0"
+versions-plugin = "0.67.0"
 mkdocs = "4.0.1"
 
 # Libraries
-kotlinx-serialization = "1.10.0"
-ktor = "3.4.2"
-schema-kenerator = "2.7.2"
-swagger-parser = "2.1.39"
-kotlin-logging = "8.0.01"
-logback = "1.5.32"
-jackson = "3.1.1"
-kotest = "6.1.10"
-mockk = "1.14.9"
+kotlinx-serialization = "1.13.0"
+ktor = "3.6.3"
+schema-kenerator = "2.8.0"
+swagger-parser = "2.1.49"
+kotlin-logging = "8.0.7"
+logback = "1.6.10"
+jackson = "3.3.1"
+kotest = "6.3.0"
+mockk = "1.14.13"
 webjars-redoc = "2.5.1"
-webjars-swaggerui = "5.32.4"
+webjars-swaggerui = "5.36.0"
 
 [libraries]
 
@@ -32,7 +32,7 @@ webjars-swaggerui = "5.32.4"
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 
 # Ktor
-ktor-server-core-jvm = { module = "io.ktor:ktor-server-netty-jvm", version.ref = "ktor" }
+ktor-server-core-jvm = { module = "io.ktor:ktor-server-core-jvm", version.ref = "ktor" }
 ktor-server-netty-jvm = { module = "io.ktor:ktor-server-netty-jvm", version.ref = "ktor" }
 ktor-server-contentnegotiation = { module = "io.ktor:ktor-server-content-negotiation", version.ref = "ktor" }
 ktor-server-serialization-jackson = { module = "io.ktor:ktor-serialization-jackson", version.ref = "ktor" }
@@ -82,5 +82,5 @@ dependencycheck = { id = "org.owasp.dependencycheck", version.ref = "dependencyc
 maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
 
 # Utilities
-versions = { id = "com.github.ben-manes.versions", version.ref = "versions-plugin" }
+versions = { id = "io.github.ben-manes.versions", version.ref = "versions-plugin" }
 mkdocs = { id = "ru.vyarus.mkdocs", version.ref = "mkdocs" }

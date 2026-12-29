@@ -32,14 +32,19 @@ The `openAPI()` function creates a new route that returns the generated specific
 
 ### Programmatic Access
 
-Generated specifications can be retrieved programmatically without HTTP requests.
+Generated specifications can be retrieved programmatically without HTTP requests. All functions on `OpenApiPlugin`
+are scoped to a specific [`Application`](https://api.ktor.io/ktor-server/ktor-server-core/io.ktor.server.application/-application/index.html)
+instance, so an `Application` (e.g. `call.application` inside a route handler, or the `Application` receiver of a module function) has to be
+provided.
 
 ```kotlin
 val spec: String = OpenApiPlugin.getOpenApiSpec( // (1)!
+    application,
     OpenApiPluginConfig.DEFAULT_SPEC_ID
 )
 
 val format: OutputFormat = OpenApiPlugin.getOpenApiSpecFormat( // (2)!
+    application,
     OpenApiPluginConfig.DEFAULT_SPEC_ID
 )
 ```
@@ -50,7 +55,7 @@ val format: OutputFormat = OpenApiPlugin.getOpenApiSpecFormat( // (2)!
 Specifications can be regenerated programmatically at any time.
 
 ```kotlin
-OpenApiPlugin.generateOpenApiSpecs(OpenApiPluginConfig.DEFAULT_SPEC_ID) 
+OpenApiPlugin.generateOpenApiSpecs(application)
 ```
 
 This discards a previously created specification, collects all routes and information again and generates a new specification.

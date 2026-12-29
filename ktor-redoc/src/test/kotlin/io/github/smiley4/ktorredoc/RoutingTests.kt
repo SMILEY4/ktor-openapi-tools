@@ -35,6 +35,20 @@ class RoutingTests {
         }
     }
 
+
+    @Test
+    fun staticResourceRejectsPathTraversalFilenames() = redocTestApplication {
+        get("/redoc/redoc.standalone.js").also {
+            it.status shouldBe HttpStatusCode.OK
+        }
+        get("/redoc/..").also {
+            it.status shouldBe HttpStatusCode.BadRequest
+        }
+        get("/redoc/.").also {
+            it.status shouldBe HttpStatusCode.BadRequest
+        }
+    }
+
     private fun redocTestApplication(config: RedocConfig.() -> Unit = {}, block: suspend TestContext.() -> Unit = {}) {
         testApplication {
             val client = createClient {
